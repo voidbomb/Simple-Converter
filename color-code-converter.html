@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Color Code Converter</title>
+
+  <style>
+  :root {
+    --bg: #ffffff;
+    --text: #000000;
+    --box-bg: #fdfdfd;
+    --border: #cccccc;
+    --button-bg: #f9f9f9;
+    --button-text: #000000;
+    --button-border: #cccccc;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .color-box {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    background-color: var(--box-bg);
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+
+  .color-system {
+    padding: 20px;
+    border-radius: 10px;
+    background-color: var(--box-bg);
+    border: 1px solid var(--border);
+    transition: background-color 0.3s, border-color 0.3s;
+    margin-bottom: 20px;
+  }
+
+  .field-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  label {
+    display: inline-block;
+    width: 20px;
+    margin-right: 5px;
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    width: 100px;
+    padding: 4px;
+    margin: 5px 10px 5px 0;
+  }
+
+  button.copy-btn {
+    margin-left: 10px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  strong {
+    display: inline-block;
+    width: 50px;
+  }
+
+  .theme-buttons {
+    margin-top: 30px;
+  }
+
+  .theme-buttons button,
+  .random-button {
+    margin-right: 10px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid var(--button-border);
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    transition: all 0.3s ease;
+    border-radius: 6px;
+  }
+
+  .theme-buttons button:hover,
+  .random-button:hover {
+    filter: brightness(0.95);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .random-button {
+    position: absolute;
+    margin: 8px;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #333;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease-in-out;
+    max-width: 250px;
+    font-family: Arial, sans-serif;
+  }
+
+  .notification.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .notification strong {
+    display: block;
+    font-size: 1.1em;
+    margin-bottom: 4px;
+  }
+
+  .notification p {
+    margin: 0;
+    font-size: 0.9em;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .field-group {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 80px;
+    }
+  }
+
+  /* Themes */
+/* Themes */
+.light-mode {
+  --bg: #ffffff;
+  --text: #111111;
+  --box-bg: #f9f9f9;
+  --border: #cccccc;
+  --button-bg: #f3f3f3;
+  --button-text: #111111;
+  --button-border: #bbbbbb;
+}
+
+.dawn-mode {
+  --bg: #e2e2e2;
+  --text: #2e2e2e;
+  --box-bg: #d4d4d4;
+  --border: #b0b0b0;
+  --button-bg: #cdcdcd;
+  --button-text: #222222;
+  --button-border: #b0b0b0;
+}
+
+.twilight-mode {
+  --bg: #b3b3b3;
+  --text: #1c1c1c;
+  --box-bg: #a3a3a3;
+  --border: #8d9196;
+  --button-bg: #9a9a9a;
+  --button-text: #1a1a1a;
+  --button-border: #848484;
+}
+
+
+.dusk-mode {
+  --bg: #2b2b2b;
+  --text: #e0e0e0;
+  --box-bg: #393939;
+  --border: #4d4d4d;
+  --button-bg: #444444;
+  --button-text: #eaeaea;
+  --button-border: #5c5c5c;
+}
+
+.dark-mode {
+  --bg: #121212;
+  --text: #f1f1f1;
+  --box-bg: #1e1e1e;
+  --border: #333333;
+  --button-bg: #2a2a2a;
+  --button-text: #ffffff;
+  --button-border: #444444;
+}
+
+
+.golden-hour-mode {
+  --bg: #f6e7cfda;
+  --text: #3a2c1b;
+  --box-bg: #f0d6ae;
+  --border: #c8a873;
+  --button-bg: #e6bf8e;
+  --button-text: #3a2c1b;
+  --button-border: #c29e6b;
+}
+
+.blue-hour-mode {
+  --bg: #2e3a4e;
+  --text: #e0e6f0;
+  --box-bg: #3c4b67;
+  --border: #5a6b89;
+  --button-bg: #445877;
+  --button-text: #f0f4fa;
+  --button-border: #6c7c9b;
+}
+  </style>
+</head>
+<body class="dark-mode">
+
+  <h2>🎨 Color Code Converter</h2>
+
+  <div id="copyNotification" class="notification" role="alert" aria-live="assertive" aria-atomic="true" style="display:none;">
+   <strong id="notifTitle"></strong>
+   <p id="notifDesc"></p>
+  </div>
+
+  <div id="youtubeModal" style="
+     display: none;
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100vw;
+     height: 100vh;
+     background-color: rgba(0,0,0,0.85);
+     z-index: 9999;
+     justify-content: center;
+     align-items: center;
+     flex-direction: column;
+  ">
+    <div style="position: relative; width: 90%; max-width: 800px; aspect-ratio: 16 / 9;">
+      <iframe id="youtubeFrame"
+       width="100%"
+       height="100%"
+       frameborder="0"
+       allow="autoplay; encrypted-media"
+       allowfullscreen>
+      </iframe>
+      <button onclick="closeYoutube()" style="
+       position: absolute;
+       top: -40px;
+       right: 0;
+       background: red;
+       color: white;
+       border: none;
+       padding: 10px 16px;
+       cursor: pointer;
+       font-size: 16px;
+     ">✖ Close</button>
+    </div>
+  </div>
+
+  <div class="color-box" id="colorPreview"></div>
+     <button id="randomBtn" class="random-button">🎲 Random</button>
+    </div>
+
+  <div class="color-system">
+    <div class="field-group">
+      <strong>HEX:</strong>
+      <input type="text" id="hex" maxlength="7" placeholder="#RRGGBB" aria-label="HEX value" />
+      <button class="copy-btn" onclick="copyToClipboard(hexInput.value, 'HEX value')">Copy</button>
+    </div>
+
+    <div class="field-group">
+      <strong>RGB:</strong>
+      <label>R</label><input type="number" id="r" min="0" max="255" aria-label="Red value" />
+      <label>G</label><input type="number" id="g" min="0" max="255" aria-label="Green value" />
+      <label>B</label><input type="number" id="b" min="0" max="255" aria-label="Blue value" />
+      <button class="copy-btn" onclick="copyToClipboard(`rgb(${rInput.value}, ${gInput.value}, ${bInput.value})`, 'RGB value')">Copy</button>
+    </div>
+
+    <div class="field-group">
+      <strong>CMYK:</strong>
+      <label>C</label><input type="number" id="c" step="0.01" min="0" max="100" aria-label="Cyan value" />
+      <label>M</label><input type="number" id="m" step="0.01" min="0" max="100" aria-label="Magenta value" />
+      <label>Y</label><input type="number" id="y" step="0.01" min="0" max="100" aria-label="Yellow value" />
+      <label>K</label><input type="number" id="k" step="0.01" min="0" max="100" aria-label="Black value" />
+      <button class="copy-btn" onclick="copyToClipboard(`cmyk(${cInput.value}%, ${mInput.value}%, ${yInput.value}%, ${kInput.value}%)`, 'CMYK value')">Copy</button>
+    </div>
+
+    <div class="field-group">
+      <strong>HSL:</strong>
+      <label>H</label><input type="number" id="h" step="0.01" min="0" max="360" aria-label="Hue value" />
+      <label>S</label><input type="number" id="s" step="0.01" min="0" max="100" aria-label="Saturation value" />
+      <label>L</label><input type="number" id="l" step="0.01" min="0" max="100" aria-label="Lightness value" />
+      <button class="copy-btn" onclick="copyToClipboard(`hsl(${hInput.value}, ${sInput.value}%, ${lInput.value}%)`, 'HSL value')">Copy</button>
+    </div>
+
+    <div class="field-group">
+      <strong>Alpha:</strong>
+      <input type="number" id="alpha" step="0.01" min="0" max="1" placeholder="1" aria-label="Alpha value" />
+      <button class="copy-btn" onclick="copyToClipboard(alphaInput.value, 'Alpha value')">Copy</button>
+    </div>
+
+    <div class="field-group">
+      <strong>Picker:</strong>
+      <input type="color" id="colorPicker" aria-label="Color Picker" />
+    </div>
+  </div>
+
+  <div class="theme-buttons">
+    <button onclick="setTheme('light-mode')">☀️ Light Mode</button>
+    <button onclick="setTheme('dawn-mode')">🌤️ Dawn</button>
+    <button onclick="setTheme('twilight-mode')">🌆 Twilight</button>
+    <button onclick="setTheme('dusk-mode')">🌒 Dusk</button>
+    <button onclick="setTheme('dark-mode')">🌙 Dark Mode</button>
+    <button onclick="setTheme('golden-hour-mode')">🌇 Golden Hour</button>
+    <button onclick="setTheme('blue-hour-mode')">🌌 Blue Hour</button>
+  </div>
+
+  <script>
+    const hexInput = document.getElementById('hex');
+    const rInput = document.getElementById('r');
+    const gInput = document.getElementById('g');
+    const bInput = document.getElementById('b');
+    const cInput = document.getElementById('c');
+    const mInput = document.getElementById('m');
+    const yInput = document.getElementById('y');
+    const kInput = document.getElementById('k');
+    const hInput = document.getElementById('h');
+    const sInput = document.getElementById('s');
+    const lInput = document.getElementById('l');
+    const alphaInput = document.getElementById('alpha');
+    const colorPicker = document.getElementById('colorPicker');
+    const colorBox = document.getElementById('colorPreview');
+
+    let isUpdating = false;
+
+    const youtubeVideos = [
+     "dQw4w9WgXcQ",
+     "AUoT-GPE4JU",
+     "_E6h3etRft8",
+     "oSjxVQ5Kxfg",
+     "KHvXHlI2FPc",
+     "z5b3V2-VLb0",
+     "V0ODG8bFme0"
+    ];
+
+    function showYoutube() {
+     const randomId = youtubeVideos[Math.floor(Math.random() * youtubeVideos.length)];
+     const modal = document.getElementById("youtubeModal");
+     const frame = document.getElementById("youtubeFrame");
+     frame.src = `https://www.youtube.com/embed/${randomId}?autoplay=1&rel=0`;
+     modal.style.display = "flex";
+    }
+
+    function closeYoutube() {
+     const modal = document.getElementById("youtubeModal");
+     const frame = document.getElementById("youtubeFrame");
+     frame.src = "";
+     modal.style.display = "none";
+    }
+
+
+    function safeUpdate(callback) {
+      if (isUpdating) return;
+      isUpdating = true;
+      callback();
+      isUpdating = false;
+    }
+
+    function componentToHex(c) {
+      const hex = c.toString(16);
+      return hex.length == 1 ? "0" + hex : hex;
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + componentToHex(r) + componentToHex(g) + componentToHex(b);
+    }
+
+    function normalizeHexInput(hex) {
+      hex = hex.trim();
+      if (!hex.startsWith("#")) hex = "#" + hex;
+      return hex;
+    }
+
+    function hexToRgb(hex) {
+      hex = hex.replace(/^#/, '');
+      if (hex.length === 3) {
+        hex = hex.split('').map(c => c + c).join('');
+      }
+      const bigint = parseInt(hex, 16);
+      return {
+        r: (bigint >> 16) & 255,
+        g: (bigint >> 8) & 255,
+        b: bigint & 255
+      };
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+
+      if (max === min) {
+        h = s = 0;
+      } else {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = ((g - b) / d + (g < b ? 6 : 0)); break;
+          case g: h = ((b - r) / d + 2); break;
+          case b: h = ((r - g) / d + 4); break;
+        }
+        h *= 60;
+      }
+
+      return {
+        h: +h.toFixed(2),
+        s: +(s * 100).toFixed(2),
+        l: +(l * 100).toFixed(2)
+      };
+    }
+
+    function rgbToCmyk(r, g, b) {
+      const rNorm = r / 255;
+      const gNorm = g / 255;
+      const bNorm = b / 255;
+
+      const k = 1 - Math.max(rNorm, gNorm, bNorm);
+      const c = (1 - rNorm - k) / (1 - k) || 0;
+      const m = (1 - gNorm - k) / (1 - k) || 0;
+      const y = (1 - bNorm - k) / (1 - k) || 0;
+
+      return {
+        c: +(c * 100).toFixed(2),
+        m: +(m * 100).toFixed(2),
+        y: +(y * 100).toFixed(2),
+        k: +(k * 100).toFixed(2)
+      };
+    }
+    
+    function cmykToRgb(c, m, y, k) {
+      c /= 100;
+      m /= 100;
+      y /= 100;
+      k /= 100;
+
+      const r = Math.round(255 * (1 - c) * (1 - k));
+      const g = Math.round(255 * (1 - m) * (1 - k));
+      const b = Math.round(255 * (1 - y) * (1 - k));
+
+      return { r, g, b };
+    }
+
+    function hslToRgb(h, s, l) {
+      h /= 360;
+      s /= 100;
+      l /= 100;
+      let r, g, b;
+
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+      }
+
+      return {
+        r: Math.round(r * 255),
+        g: Math.round(g * 255),
+        b: Math.round(b * 255)
+      };
+    }
+
+    function updateColorBox(r, g, b, a = 1) {
+      let alpha = parseFloat(a);
+      if (isNaN(alpha) || alpha < 0 || alpha > 1) alpha = 1;
+      colorBox.style.backgroundColor = `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function setTheme(themeClass) {
+      document.body.className = themeClass;
+    }
+
+    function copyToClipboard(text, inputName = 'color') {
+     if (!text) return;
+     navigator.clipboard.writeText(text).then(() => {
+       showCopyNotification(inputName, text);
+    }).catch(() => {
+       alert('Failed to copy to clipboard');
+    });
+  }
+
+    function showCopyNotification(inputName, text) {
+     const notif = document.getElementById('copyNotification');
+     const notifTitle = document.getElementById('notifTitle');
+     const notifDesc = document.getElementById('notifDesc');
+
+     notifTitle.textContent = 'Copied!';
+     notifDesc.textContent = `The user has copied the ${inputName} of ${text}`;
+
+     notif.style.display = 'block';
+
+     requestAnimationFrame(() => {
+       notif.classList.add('show');
+    });
+
+    setTimeout(() => {
+     notif.classList.remove('show');
+     setTimeout(() => {
+       notif.style.display = 'none';
+     }, 400);
+   }, 3000);
+  }
+
+    function updateFromRGB() {
+      safeUpdate(() => {
+        const r = parseInt(rInput.value);
+        const g = parseInt(gInput.value);
+        const b = parseInt(bInput.value);
+        if ([r,g,b].some(v => isNaN(v) || v < 0 || v > 255)) return;
+        hexInput.value = rgbToHex(r, g, b);
+        colorPicker.value = rgbToHex(r, g, b);
+        const hsl = rgbToHsl(r, g, b);
+        hInput.value = hsl.h;
+        sInput.value = hsl.s;
+        lInput.value = hsl.l;
+        const cmyk = rgbToCmyk(r, g, b);
+        cInput.value = cmyk.c;
+        mInput.value = cmyk.m;
+        yInput.value = cmyk.y;
+        kInput.value = cmyk.k;
+
+        updateColorBox(r, g, b, alphaInput.value);
+      });
+    }
+
+    function updateFromCMYK() {
+      safeUpdate(() => {
+       const c = parseFloat(cInput.value);
+       const m = parseFloat(mInput.value);
+       const y = parseFloat(yInput.value);
+       const k = parseFloat(kInput.value);
+       if ([c, m, y, k].some(v => isNaN(v) || v < 0 || v > 100)) return;
+       const { r, g, b } = cmykToRgb(c, m, y, k);
+       rInput.value = r;
+       gInput.value = g;
+       bInput.value = b;
+       hexInput.value = rgbToHex(r, g, b);
+       colorPicker.value = rgbToHex(r, g, b);
+       const hsl = rgbToHsl(r, g, b);
+       hInput.value = hsl.h;
+       sInput.value = hsl.s;
+       lInput.value = hsl.l;
+       updateColorBox(r, g, b, alphaInput.value);
+      });
+    }
+
+    function updateFromHEX() {
+      safeUpdate(() => {
+       const hexRaw = hexInput.value.trim().toUpperCase();
+        if (hexRaw === '#YOUTUB') {
+         showYoutube();
+         return;
+      }
+        const hex = normalizeHexInput(hexRaw);
+        if (!/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(hex)) return;
+        const { r, g, b } = hexToRgb(hex);
+        rInput.value = r;
+        gInput.value = g;
+        bInput.value = b;
+        const cmyk = rgbToCmyk(r, g, b);
+        cInput.value = cmyk.c;
+        mInput.value = cmyk.m;
+        yInput.value = cmyk.y;
+        kInput.value = cmyk.k;
+        const hsl = rgbToHsl(r, g, b);
+        hInput.value = hsl.h;
+        sInput.value = hsl.s;
+        lInput.value = hsl.l;
+        colorPicker.value = rgbToHex(r, g, b);
+        updateColorBox(r, g, b, alphaInput.value);
+      });
+    }
+
+    function updateFromHSL() {
+      safeUpdate(() => {
+        const h = parseFloat(hInput.value);
+        const s = parseFloat(sInput.value);
+        const l = parseFloat(lInput.value);
+        if ([h, s, l].some(v => isNaN(v) || h < 0 || h > 360 || s < 0 || s > 100 || l < 0 || l > 100)) return;
+        const { r, g, b } = hslToRgb(h, s, l);
+        rInput.value = r;
+        gInput.value = g;
+        bInput.value = b;
+        hexInput.value = rgbToHex(r, g, b);
+        colorPicker.value = rgbToHex(r, g, b);
+        updateColorBox(r, g, b, alphaInput.value);
+      });
+    }
+
+    // Event listeners
+
+    hexInput.addEventListener('input', updateFromHEX);
+    rInput.addEventListener('input', updateFromRGB);
+    gInput.addEventListener('input', updateFromRGB);
+    bInput.addEventListener('input', updateFromRGB);
+    cInput.addEventListener('input', updateFromCMYK);
+    mInput.addEventListener('input', updateFromCMYK);
+    yInput.addEventListener('input', updateFromCMYK);
+    kInput.addEventListener('input', updateFromCMYK);
+    hInput.addEventListener('input', updateFromHSL);
+    sInput.addEventListener('input', updateFromHSL);
+    lInput.addEventListener('input', updateFromHSL);
+
+    alphaInput.addEventListener('input', () => {
+      safeUpdate(() => {
+        const r = parseInt(rInput.value);
+        const g = parseInt(gInput.value);
+        const b = parseInt(bInput.value);
+        if ([r,g,b].some(v => isNaN(v) || v < 0 || v > 255)) return;
+        updateColorBox(r, g, b, alphaInput.value);
+      });
+    });
+
+    colorPicker.addEventListener('input', () => {
+      safeUpdate(() => {
+        hexInput.value = colorPicker.value;
+        updateFromHEX();
+      });
+    });
+
+    // Initialize inputs and preview
+    window.addEventListener('DOMContentLoaded', () => {
+      // Clear inputs so they are empty, except hex and picker initialized to black
+      hexInput.value = '#000000';
+      rInput.value = '';
+      gInput.value = '';
+      bInput.value = '';
+      cInput.value = '';
+      mInput.value = '';
+      yInput.value = '';
+      kInput.value = '';
+      hInput.value = '';
+      sInput.value = '';
+      lInput.value = '';
+      alphaInput.value = '';
+      colorPicker.value = '#000000';
+      updateColorBox(0, 0, 0, 1);
+    });
+    document.getElementById('randomBtn').addEventListener('click', () => {
+     const r = Math.floor(Math.random() * 256);
+     const g = Math.floor(Math.random() * 256);
+     const b = Math.floor(Math.random() * 256);
+     rInput.value = r;
+     gInput.value = g;
+     bInput.value = b;
+     hexInput.value = rgbToHex(r, g, b);
+     const hsl = rgbToHsl(r, g, b);
+     hInput.value = hsl.h;
+     sInput.value = hsl.s;
+     lInput.value = hsl.l;
+     const cmyk = rgbToCmyk(r, g, b);
+     cInput.value = cmyk.c;
+     mInput.value = cmyk.m;
+     yInput.value = cmyk.y;
+     kInput.value = cmyk.k;
+     colorPicker.value = rgbToHex(r, g, b);
+     updateColorBox(r, g, b);
+    });
+  </script>
+
+</body>
+</html>
